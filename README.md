@@ -41,7 +41,7 @@ flowchart LR
     B --> C["PostgreSQL + pgvector"]
     B --> D["LLM via Spring AI"]
     B --> E["Vector pre-filter"]
-    E --> F["LLM re-rank - top candidates only"]
+    E --> F["LLM re-rank, top candidates only"]
     F --> G["Interview kit"]
     F --> H["AI decision ledger"]
     H --> I["Human review request"]
@@ -59,6 +59,48 @@ flowchart LR
 | **Real time** | STOMP WebSocket status pushes instead of polling |
 
 `Java 21` `Spring Boot` `Spring AI` `PostgreSQL` `pgvector` `React` `TypeScript` `Docker`
+
+### [Docs-inator](https://github.com/kssasarma/doc-ai-system)
+
+**A multi-tenant RAG platform for product documentation.**
+
+Teams upload PDFs, Word files, HTML and Confluence spaces, and users get cited answers from an LLM that can only draw on that documentation. Each tenant brings its own model, provider and key.
+
+| Capability | How it works |
+|---|---|
+| **Hybrid retrieval** | Dense and lexical search fused with RRF, then MMR re-ranking, on PostgreSQL with pgvector (HNSW index) |
+| **Grounded answers** | Cited answers with a confidence score and follow-up suggestions |
+| **Per-tenant AI routing** | Provider, model, key and endpoint set per tenant (OpenAI or Anthropic), with keys encrypted at rest |
+| **Auth** | JWT, API keys and OIDC SSO, with row-level tenant isolation |
+| **Ingestion** | Document pipeline with semantic chunking and PII detection, plus Confluence, Notion and GitHub/GitLab connectors |
+| **Operations** | Docker Compose, Kubernetes manifests, Helm chart, Prometheus metrics, audit log and GDPR export and erasure |
+
+`Java 21` `Spring Boot` `PostgreSQL` `pgvector` `Redis` `React` `TypeScript` `Docker` `Kubernetes`
+
+### [Confluence RAG Chatbot](https://github.com/kssasarma/confluencebot)
+
+**A chatbot that answers questions from a Confluence space.**
+
+Embeds a Confluence Server space into pgvector and answers with sources, using any OpenAI-compatible model server, including locally hosted ones.
+
+```mermaid
+flowchart LR
+    A["Question"] --> B["Follow-up rewriter"]
+    B --> C["Hybrid search"]
+    C --> D["Prompt builder"]
+    D --> E["LLM gateway"]
+    E --> F["Answer + sources"]
+```
+
+| Capability | How it works |
+|---|---|
+| **Incremental ingestion** | Skips unchanged pages by version, splits at headings, replaces stale chunks |
+| **Retrieval** | Dense HNSW cosine plus lexical search, fused and re-ranked |
+| **Conversations** | Follow-up questions are rewritten into standalone queries; streaming responses supported |
+| **Resilience** | LLM calls wrapped in a bulkhead, circuit breaker and retry |
+| **Pluggable SSO** | JWT sessions plus optional OIDC single sign-on, configurable for any standards-based provider |
+
+`Java 21` `Spring Boot` `Spring AI` `PostgreSQL` `pgvector` `Flyway` `React` `Docker`
 
 ### [agent-builder4j](https://github.com/kssasarma/agent-builder4j)
 
