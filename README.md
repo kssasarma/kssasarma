@@ -41,7 +41,7 @@ flowchart LR
     B --> C["PostgreSQL + pgvector"]
     B --> D["LLM via Spring AI"]
     B --> E["Vector pre-filter"]
-    E --> F["LLM re-rank, top candidates only"]
+    E --> F["LLM re-rank - top candidates only"]
     F --> G["Interview kit"]
     F --> H["AI decision ledger"]
     H --> I["Human review request"]
