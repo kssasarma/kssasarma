@@ -29,24 +29,22 @@ The projects below are my personal work.
 
 ## AI agent projects
 
-### [ResumeAI](https://github.com/kssasarma/ai-job-builder-agent): an AI hiring platform
+### [ResumeAI](https://github.com/kssasarma/ai-job-builder-agent)
+
+**An AI hiring platform.**
 
 A full-stack applicant tracking system where an LLM scores resumes, matches candidates to roles, tailors documents and runs practice interviews. Built to show **how AI decisions can be made accountable**.
 
 ```mermaid
 flowchart LR
-    UI["React + TypeScript"] <-->|REST, JWT, WebSocket| API["Spring Boot API"]
-    API --> DB[("PostgreSQL + pgvector")]
-    API --> LLM["LLM via Spring AI"]
-
-    subgraph Match["Candidate matching"]
-        direction LR
-        V["Vector pre-filter"] --> R["LLM re-rank<br/>top candidates only"] --> K["Interview kit"]
-    end
-
-    API --> Match
-    Match --> L["AI decision ledger<br/>why this result?"]
-    L --> H["Human review request"]
+    A["React + TypeScript UI"] --> B["Spring Boot API"]
+    B --> C["PostgreSQL + pgvector"]
+    B --> D["LLM via Spring AI"]
+    B --> E["Vector pre-filter"]
+    E --> F["LLM re-rank, top candidates only"]
+    F --> G["Interview kit"]
+    F --> H["AI decision ledger"]
+    H --> I["Human review request"]
 ```
 
 | Capability | How it works |
@@ -62,7 +60,9 @@ flowchart LR
 
 `Java 21` `Spring Boot` `Spring AI` `PostgreSQL` `pgvector` `React` `TypeScript` `Docker`
 
-### [agent-builder4j](https://github.com/kssasarma/agent-builder4j): a Spring Boot starter for AI agents
+### [agent-builder4j](https://github.com/kssasarma/agent-builder4j)
+
+**A Spring Boot starter for AI agents.**
 
 A small library for building tool-calling agents with **zero-config auto-configuration**. Extend `AbstractAgent`, declare your tools, and the framework runs the LLM and tool loop.
 
@@ -82,11 +82,15 @@ public class SQLAgent extends AbstractAgent {
 ```
 
 Template Method, Builder and Strategy patterns · tool registry · externalised configuration · SOLID throughout.
+
 `Java` `Spring AI` `Spring Boot`
 
-### [aiClient](https://github.com/kssasarma/aiClient): a reusable LLM gateway service
+### [aiClient](https://github.com/kssasarma/aiClient)
+
+**A reusable LLM gateway service.**
 
 A lightweight Spring Boot service: send a system prompt and a user prompt over REST and get the model's answer back, so any application can use an LLM without its own integration.
+
 `Java` `Spring Boot` `REST`
 
 ---
@@ -139,12 +143,19 @@ Machine-coding problems, one repo each: [parking-lot](https://github.com/kssasar
 
 ---
 
-## GitHub stats
+## GitHub activity
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=kssasarma&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" alt="GitHub stats"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kssasarma&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" alt="Top languages"/>
+[![Followers](https://img.shields.io/github/followers/kssasarma?style=flat-square&logo=github&label=Followers)](https://github.com/kssasarma?tab=followers)
+[![Field Guide updated](https://img.shields.io/github/last-commit/kssasarma/java-engineering-field-guide?style=flat-square&label=Field%20Guide%20updated)](https://github.com/kssasarma/java-engineering-field-guide)
+[![agent-builder4j updated](https://img.shields.io/github/last-commit/kssasarma/agent-builder4j?style=flat-square&label=agent-builder4j%20updated)](https://github.com/kssasarma/agent-builder4j)
+
+<img src="https://streak-stats.demolab.com?user=kssasarma&theme=tokyonight&hide_border=true" alt="Contribution streak"/>
+
+<img src="https://ghchart.rshah.org/2c5364/kssasarma" alt="Contribution chart" width="100%"/>
+
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kssasarma&layout=compact&theme=tokyonight&hide_border=true&langs_count=6&exclude_repo=java-engineering-field-guide&cache_seconds=21600" alt="Top languages"/>
 
 </div>
 
@@ -153,18 +164,3 @@ Machine-coding problems, one repo each: [parking-lot](https://github.com/kssasar
 ## Contact
 
 Talk to me about agentic AI, MCP servers and orchestration: **kssasarma@gmail.com**.
-
-<!--
-**kssasarma/kssasarma** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
